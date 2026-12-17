@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Entrega de Bolsones Navideños - Cooperadora Asistencial</title>
+  <style>
+    :root {
+      --primary: #14532d;
+      --primary-light: #166534;
+      --accent: #b91c1c;
+      --bg: #f4f6f8;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #4b5563;
+      --success-bg: #ecfdf5;
+      --success-border: #10b981;
+      --success-text: #065f46;
+      --error-bg: #fef2f2;
+      --error-border: #ef4444;
+      --error-text: #991b1b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .container {
+      background: var(--card);
+      max-width: 560px;
+      width: 100%;
+      border-radius: 14px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+      border-top: 6px solid var(--accent);
+    }
+
+    .header {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 1.6rem 2rem 1.75rem;
+      text-align: center;
+    }
+
+    .logos {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-bottom: 1.1rem;
+      flex-wrap: wrap;
+    }
+
+    .logos img {
+      max-height: 68px;
+      width: auto;
+      max-width: 42%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .logos .divider {
+      width: 1px;
+      height: 48px;
+      background: rgba(255, 255, 255, 0.35);
+    }
+
+    .header h1 {
+      font-size: 1.45rem;
+      margin-bottom: 0.35rem;
+      font-weight: 700;
+    }
+
+    .header p {
+      font-size: 0.95rem;
+      opacity: 0.92;
+    }
+
+    .content {
+      padding: 2rem;
+    }
+
+    .info-box {
+      background: #f0fdf4;
+      border-left: 4px solid var(--primary);
+      padding: 1rem 1.25rem;
+      border-radius: 6px;
+      margin-bottom: 1.5rem;
+      line-height: 1.5;
+      font-size: 0.95rem;
+    }
+
+    .info-box strong {
+      color: var(--primary);
+    }
+
+    .form-group {
+      margin-bottom: 1.1rem;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 0.75rem 0.9rem;
+      border: 1.5px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input[type="text"]:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(20, 83, 45, 0.15);
+    }
+
+    button {
+      width: 100%;
+      padding: 0.85rem;
+      background-color: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s;
+      margin-top: 0.5rem;
+    }
+
+    button:hover {
+      background-color: var(--primary-light);
+    }
+
+    .resultado {
+      margin-top: 1.5rem;
+      padding: 1rem 1.2rem;
+      border-radius: 8px;
+      font-size: 0.98rem;
+      line-height: 1.5;
+      display: none;
+    }
+
+    .resultado.exito {
+      display: block;
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: var(--success-text);
+    }
+
+    .resultado.error {
+      display: block;
+      background: var(--error-bg);
+      border: 1px solid var(--error-border);
+      color: var(--error-text);
+    }
+
+    .resultado.aviso {
+      display: block;
+      background: #fffbeb;
+      border: 1px solid #f59e0b;
+      color: #92400e;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 0 2rem 1.5rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 420px) {
+      .logos {
+        gap: 1rem;
+      }
+      .logos img {
+        max-height: 54px;
+      }
+      .logos .divider {
+        height: 36px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div class="logos">
+  <img src="logo-onativia.png" alt="Logo Hospital Dr. Arturo Oñativia" />
+  <span class="divider" aria-hidden="true"></span>
+  <img src="logo-cooperadora.png" alt="Logo Cooperadora Asistencial" />
+</div>
+      <h1>Entrega de Bolsones Navideños</h1>
+      <p>Para los Socios de la Cooperadora Asistencial del Hospital Dr. Arturo Oñativia</p>
+    </header>
+
+    <section class="content">
+      <div class="info-box">
+        Informamos al personal socio de la Cooperadora que el día <strong>lunes 21/12/2026</strong>, de <strong>10 a 12 h</strong>, en el <strong>Salón Auditorio del Hospital</strong> se entregarán los bolsones navideños.
+        <br><br>
+        Ingresá tu apellido y nombre para corroborar si figuras en el padrón de socios:
+      </div>
+
+      <form id="consultaForm">
+        <div class="form-group">
+          <label for="apellido">Apellido</label>
+          <input type="text" id="apellido" name="apellido" placeholder="Ej: Rojas" required />
+        </div>
+
+        <div class="form-group">
+          <label for="nombre">Nombre</label>
+          <input type="text" id="nombre" name="nombre" placeholder="Ej: Soledad" required />
+        </div>
+
+        <button type="submit" id="btnConsultar">Verificar si soy socio</button>
+      </form>
+
+      <div id="resultado" class="resultado" role="status" aria-live="polite"></div>
+    </section>
+
+    <footer class="footer">
+      Listado actualizado: Cooperadora Asistencial 2026
+    </footer>
+  </main>
+
+  <script>
+    // Padrón embebido directamente desde Listado Socios Cooperadora 2026.xlsx
+    const PADRON_RAW = [
+      "ALBARRACIN ZILLI, FLORENCIA DEL SOCORRO",
+      "BAS NORTON, IRMA CAROLINA",
+      "BELMONT, SOLANA MARIA",
+      "BRIDOUX, MARTIN ALEJANDRO",
+      "BURGOS, JOSE MARIA",
+      "CALIZAYA, DENISE SOLEDAD",
+      "CALLE, VILMA ELIZABETH",
+      "CANSINO, CLAUDIA DANIELA",
+      "CARDOZO, MONICA LILIANA",
+      "CARO OUTES, RAUL ANTONIO",
+      "CARRIZO, ALICIA CRISTINA",
+      "CARRIZO, PAULA",
+      "CASABELLA DAVALOS, CAMILA VICTORIA",
+      "CORRALES, EMANUEL EXEQUEIL",
+      "CRUZ, LILIAN ADRIANA DEL SOCORRO",
+      "CRUZ, MIRTA ALICIA",
+      "DE LOS RIOS, ROBERTO",
+      "D'JALLAD, MARÍA CECILIA",
+      "DOMINGUEZ SILVESTRE, JUAN FACUNDO",
+      "FARFAN, PAULA ANDREA",
+      "FLANDORFFER NALLAR, NICOLAS",
+      "FRANCO, PATRICIA EUGENIA",
+      "GALINDEZ, MACARENA",
+      "GERONIMO, ALEJANDRA DEL VALLE",
+      "GERÓNIMO, MARÍA EUGENIA",
+      "GOMEZ ORTEGA, FERNANDO JAVIER",
+      "GONZA, MARIA NATALIA",
+      "GONZÁLEZ, MARÍA EUGENIA",
+      "GONZALEZ, NANCY ESTELA",
+      "GUANCA, JORGE FACUNDO",
+      "GUANCA, MARIA TERESA",
+      "GUANCA, NORMA ISABEL",
+      "GUANCA, SERGIO ALEJANDRO",
+      "GUZMAN RONCAGLIA, ANDREA SILVINA",
+      "HERRERA, MAMERTO LUIS",
+      "JANDULA, MARIA DEL MILAGRO",
+      "KOLLING, ALICIA IRUPE",
+      "LEAL, ROBERTO CARLOS",
+      "MAGNO, MONICA BEATRIZ",
+      "MANNORI ARROYO, FLORENCIA",
+      "MARAZ, MARIELA JORGELINA",
+      "MARINARO, GAINZA MIRIAM JACQUELINE",
+      "MARTINEZ, CAMILA AGUSTINA",
+      "MARTINEZ, MARISOL VERONICA",
+      "MARTINEZ, VIVIANA MABEL",
+      "MEDINA, ROMINA SOLEDAD",
+      "MENGHINI VALUSSI, LUIS EMILIO",
+      "MENGHINI, CARLOS ALBERTO",
+      "MERCADO, LUCIA GRACIELA",
+      "NALLAR, MARCELO",
+      "NUÑEZ, FERNANDO",
+      "PAMPARANA, VIRGINIA",
+      "PEDROSO, FACUNDO JAVIER",
+      "PEÑA, JORGELINA DEL VALLE",
+      "PÉREZ, GASTÓN PABLO",
+      "RAMOS, JUAN MANUEL",
+      "RICHTER, GILDA",
+      "ROCABADO, DIANA SOLEDAD DEL VALLE",
+      "ROJAS, SOLEDAD MARISOL",
+      "RUIZ, MARIO",
+      "SANCHEZ, NATALIA ELIZABETH",
+      "SANCHEZ, NATALIA SOLEDAD",
+      "SARAVIA, SANDRA ANDREA",
+      "SEGURA, MARIEL RAMONA ELIZAB",
+      "SEQUEIRA, GONZALO RICARDO",
+      "SERAPIO, SONIA JUSTINA DEL MILAGRO",
+      "TORRES, ANGELA IRENE",
+      "TORRES, PABLO ANTONIO",
+      "VALDES ORTIZ, ALEJANDRA",
+      "VARGAS, ALEJANDRA RAQUEL",
+      "VARGAS, SARA LILIANA",
+      "VEGA, MARIA ANDREA",
+      "YAPURA, OLBER MILTON",
+      "ZABALA, NATALIA",
+      "ZERDAN, ADRIANA"
+    ];
+
+    function normalizar(texto) {
+      return (texto || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toUpperCase()
+        .replace(/[^A-Z0-9Ñ'\s,]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    const listaSocios = PADRON_RAW.map((linea) => {
+      const [apellidoRaw, ...restoNombre] = linea.split(",");
+      const nombreRaw = restoNombre.join(" ").trim();
+      return {
+        original: `${apellidoRaw.trim()}, ${nombreRaw}`,
+        apellidoNorm: normalizar(apellidoRaw),
+        nombreNorm: normalizar(nombreRaw)
+      };
+    });
+
+    document.getElementById("consultaForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const resultadoDiv = document.getElementById("resultado");
+      const apellidoInput = document.getElementById("apellido").value.trim();
+      const nombreInput = document.getElementById("nombre").value.trim();
+
+      if (!apellidoInput || !nombreInput) {
+        resultadoDiv.className = "resultado aviso";
+        resultadoDiv.textContent = "Por favor, completá ambos campos: Apellido y Nombre.";
+        return;
+      }
+
+      const apellidoTokens = normalizar(apellidoInput).split(" ").filter(Boolean);
+      const nombreTokens = normalizar(nombreInput).split(" ").filter(Boolean);
+
+      const coincidencia = listaSocios.find((socio) => {
+        const coincideApellido = apellidoTokens.every((t) =>
+          socio.apellidoNorm.split(" ").includes(t)
+        );
+        const coincideNombre = nombreTokens.every((t) =>
+          socio.nombreNorm.split(" ").includes(t)
+        );
+        return coincideApellido && coincideNombre;
+      });
+
+      if (coincidencia) {
+        resultadoDiv.className = "resultado exito";
+        resultadoDiv.textContent =
+          `${coincidencia.original} si sos socio de la Cooperadora, te esperamos el lunes 21/12/2026, de 10 a 12 h en el Salón auditorio para retirar tu bolson.`;
+      } else {
+        resultadoDiv.className = "resultado error";
+        resultadoDiv.textContent = "No eres socio de la Cooperadora";
+      }
+    });
+  </script>
+</body>
+</html>
